@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velo - New Version</title>
+    <style>
+        :root {
+            --primary-purple: #764ba2;
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --chat-bg: #e5ddd5;
+        }
+
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; background: var(--bg-gradient); display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; }
+        
+        .page-container { background: white; border-radius: 25px; width: 350px; height: 650px; display: none; flex-direction: column; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.3); overflow: hidden; animation: fadeIn 0.3s; }
+        .page-container.active { display: flex; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* صفحة الملف الشخصي */
+        .profile-setup { padding: 30px 20px; text-align: center; }
+        .avatar-main { width: 120px; height: 120px; background: black; border-radius: 50%; margin: 20px auto; display: flex; align-items: center; justify-content: center; border: 2px dashed #ccc; }
+        .avatar-main img { width: 60%; filter: invert(1); }
+        
+        .input-box { text-align: right; margin-bottom: 15px; }
+        .input-box label { font-size: 0.9rem; margin-right: 5px; color: #555; }
+        .input-box input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 12px; box-sizing: border-box; margin-top: 5px; }
+
+        /* صفحة إضافة الأصدقاء */
+        .add-friends-header { padding: 20px; text-align: center; color: var(--primary-purple); }
+        .yes-no-btns { display: flex; gap: 10px; padding: 10px 20px; }
+        .btn-half { flex: 1; padding: 12px; border: none; border-radius: 12px; cursor: pointer; font-weight: bold; }
+        .btn-purple { background: var(--primary-purple); color: white; }
+        .btn-gray { background: #ccc; color: #666; }
+
+        .friends-list { flex: 1; overflow-y: auto; padding: 10px 20px; }
+        .friend-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; }
+        .friend-info { display: flex; align-items: center; gap: 10px; }
+        .circle { width: 40px; height: 40px; border-radius: 50%; }
+        .add-btn { background: var(--primary-purple); color: white; border: none; width: 30px; height: 30px; border-radius: 8px; cursor: pointer; }
+
+        /* صفحة الدردشة */
+        .chat-header { background: var(--primary-purple); color: white; padding: 12px; display: flex; align-items: center; justify-content: space-between; }
+        #messages-area { flex: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 10px; background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png'); background-size: cover; }
+        
+        .msg { padding: 8px 15px; border-radius: 15px; max-width: 80%; font-size: 0.9rem; line-height: 1.4; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+        .msg.received { background: white; align-self: flex-start; border-top-right-radius: 2px; }
+        .msg.sent { background: #dcf8c6; align-self: flex-end; border-top-left-radius: 2px; }
+
+        .chat-input-area { background: white; padding: 10px; display: flex; align-items: center; gap: 10px; }
+        .chat-input-area input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 10px; outline: none; }
+        
+        .typing { font-size: 0.7rem; color: #fff; opacity: 0.8; }
+    </style>
+</head>
+<body>
+
+    <div id="profile-page" class="page-container active">
+        <div class="profile-setup">
+            <h2>إعداد الملف الشخصي</h2>
+            <div class="avatar-main">
+                <img src="https://cdn-icons-png.flaticon.com/512/615/615075.png" alt="users">
+            </div>
+            <div class="input-box">
+                <label>الاسم الظاهر</label>
+                <input type="text" id="display-name" value="احمد علي">
+            </div>
+            <div class="input-box">
+                <label>اليوزر</label>
+                <input type="text" id="username" value="Ahmed">
+            </div>
+            <button class="btn-purple" style="width:100%; padding:15px; border-radius:12px; border:none; color:white; font-weight:bold; cursor:pointer;" onclick="showPage('add-friends-page')">ابدأ الدردشة</button>
+        </div>
+    </div>
+
+    <div id="add-friends-page" class="page-container">
+        <div class="add-friends-header">
+            <h1>Velo</h1>
+            <p>هل تريد إضافة أصدقاء؟</p>
+        </div>
+        <div class="yes-no-btns">
+            <button class="btn-half btn-purple">نعم</button>
+            <button class="btn-half btn-gray">لا</button>
+        </div>
+        <div class="friends-list">
+            <div class="friend-item">
+                <div class="friend-info">
+                    <div class="circle" style="background:#ddd"></div>
+                    <span>أحمد محمد</span>
+                </div>
+                <button class="add-btn" onclick="openChat('أحمد محمد')">+</button>
+            </div>
+            <div class="friend-item">
+                <div class="friend-info">
+                    <div class="circle" style="background:#ff9a9e"></div>
+                    <span>سارة علي</span>
+                </div>
+                <button class="add-btn" onclick="openChat('سارة علي')">+</button>
+            </div>
+            <div class="friend-item">
+                <div class="friend-info">
+                    <div class="circle" style="background:#a1c4fd"></div>
+                    <span>علي الرافدين</span>
+                </div>
+                <button class="add-btn" onclick="openChat('علي الرافدين')">+</button>
+            </div>
+        </div>
+        <button class="btn-purple" style="margin:20px; padding:12px; border-radius:12px; border:none; color:white;" onclick="showPage('profile-page')">إنهاء</button>
+    </div>
+
+    <div id="chat-page" class="page-container">
+        <div class="chat-header">
+            <div style="display:flex; align-items:center; gap:10px;">
+                <div class="circle" style="background:white; color:var(--primary-purple); display:flex; align-items:center; justify-content:center; font-weight:bold; width:35px; height:35px;" id="chat-icon">أ</div>
+                <div>
+                    <div id="chat-name" style="font-weight:bold; font-size:0.9rem;">أحمد محمد</div>
+                    <div id="typing-status" class="typing" style="display:none;">يكتب الآن...</div>
+                </div>
+            </div>
+            <span onclick="showPage('add-friends-page')" style="cursor:pointer; font-size:1.5rem;">➡️</span>
+        </div>
+        
+        <div id="messages-area"></div>
+
+        <div class="chat-input-area">
+            <span style="font-size:1.5rem;">🚀</span>
+            <input type="text" id="chat-in" placeholder="اكتب رسالة..." onkeypress="if(event.key==='Enter') sendMsg()">
+        </div>
+    </div>
+
+    <script>
+        function showPage(id) {
+            document.querySelectorAll('.page-container').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function openChat(name) {
+            document.getElementById('chat-name').innerText = name;
+            document.getElementById('chat-icon').innerText = name[0];
+            document.getElementById('messages-area').innerHTML = "";
+            showPage('chat-page');
+            
+            setTimeout(() => {
+                receiveMsg(`مرحباً بك في ${name} 👋`);
+            }, 500);
+        }
+
+        function sendMsg() {
+            const inp = document.getElementById('chat-in');
+            const text = inp.value.trim();
+            if(!text) return;
+
+            // إضافة رسالتي (الخضراء)
+            addMessage(text, 'sent');
+            inp.value = "";
+
+            // محاكاة "يكتب الآن" ورد الصديق
+            document.getElementById('typing-status').style.display = 'block';
+            
+            setTimeout(() => {
+                document.getElementById('typing-status').style.display = 'none';
+                const reply = getSmartReply(text);
+                receiveMsg(reply);
+            }, 2000);
+        }
+
+        function receiveMsg(text) {
+            addMessage(text, 'received');
+        }
+
+        function addMessage(text, type) {
+            const area = document.getElementById('messages-area');
+            const div = document.createElement('div');
+            div.className = `msg ${type}`;
+            div.innerText = text;
+            area.appendChild(div);
+            area.scrollTop = area.scrollHeight;
+        }
+
+        function getSmartReply(input) {
+            const text = input.toLowerCase();
+            if(text.includes("هلو") || text.includes("مرحبا")) return "أهلاً بك صديقي، كيف حالك؟";
+            if(text.includes("شلونك") || text.includes("اخبارك")) return "الحمد لله بخير، أنت شخبارك؟";
+            if(text.includes("وينك")) return "موجود، كنت أقرأ رسائلك القديمة.";
+            return "كلام جميل! كمل اسمعك...";
+        }
+    </script>
+</body>
+</html>
